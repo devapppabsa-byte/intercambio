@@ -78,7 +78,7 @@ it('muestra un aviso cuando el destinatario no dejó preferencias', function () 
 
     $this->get('/panel')
         ->assertOk()
-        ->assertSee('Este participante no dejó preferencias.');
+        ->assertSee('No ha dejado pistas. Aquí toca improvisar.');
 });
 
 it('impide repetir el sorteo', function () {

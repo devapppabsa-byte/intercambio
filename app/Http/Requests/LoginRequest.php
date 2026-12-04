@@ -23,6 +23,23 @@ class LoginRequest extends FormRequest
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'Escribe tu correo para entrar.',
+            'email.email' => 'Ese correo no parece válido.',
+            'password.required' => 'Escribe tu contraseña.',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'email' => 'correo electrónico',
+            'password' => 'contraseña',
+        ];
+    }
+
     protected function prepareForValidation(): void
     {
         $this->merge([
@@ -38,7 +55,7 @@ class LoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey(), 60);
 
             throw ValidationException::withMessages([
-                'email' => 'Las credenciales no coinciden con nuestros registros.',
+                'email' => 'El correo o la contraseña no son correctos.',
             ]);
         }
 
@@ -52,7 +69,7 @@ class LoginRequest extends FormRequest
         }
 
         throw ValidationException::withMessages([
-            'email' => 'Demasiados intentos. Inténtalo de nuevo en '.RateLimiter::availableIn($this->throttleKey()).' segundos.',
+            'email' => 'Demasiados intentos. Espera '.RateLimiter::availableIn($this->throttleKey()).' segundos y vuelve a probar.',
         ]);
     }
 

@@ -21,13 +21,13 @@ class DrawGiftExchangeController extends Controller
 
             if (Assignment::query()->exists()) {
                 throw ValidationException::withMessages([
-                    'sorteo' => 'El sorteo ya se realizó y no puede repetirse.',
+                    'sorteo' => 'El sorteo ya está hecho y no se puede repetir.',
                 ]);
             }
 
             if (count($participantIds) < 2) {
                 throw ValidationException::withMessages([
-                    'sorteo' => 'Se necesitan al menos dos participantes para sortear.',
+                    'sorteo' => 'Hacen falta al menos dos personas para hacer el sorteo.',
                 ]);
             }
 
@@ -47,6 +47,6 @@ class DrawGiftExchangeController extends Controller
             Assignment::insert($assignments);
         });
 
-        return redirect()->route('dashboard')->with('status', 'Sorteo realizado. Ya puedes ver a quién le regalarás.');
+        return redirect()->route('dashboard')->with('status', '¡Sorteo hecho! Ya puedes ver a quién te toca regalar.');
     }
 }

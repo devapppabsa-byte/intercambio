@@ -28,6 +28,44 @@ class RegisterRequest extends FormRequest
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'Necesitamos tu nombre para el sorteo.',
+            'name.string' => 'Escribe tu nombre con letras.',
+            'name.max' => 'El nombre es demasiado largo.',
+            'email.required' => 'Escribe tu correo para poder entrar.',
+            'email.email' => 'Ese correo no parece válido.',
+            'email.max' => 'El correo es demasiado largo.',
+            'email.unique' => 'Ese correo ya está apuntado.',
+            'password.required' => 'Elige una contraseña.',
+            'password.confirmed' => 'Las contraseñas no coinciden.',
+            'password.min' => 'La contraseña debe tener al menos 8 caracteres.',
+            'gift_ideas.required' => 'Cuéntanos al menos una idea de regalo.',
+            'gift_ideas.string' => 'Escribe tus ideas con palabras.',
+            'gift_ideas.max' => 'La idea es demasiado larga; resúmela un poco.',
+            'gift_size.string' => 'Revisa la talla o las medidas.',
+            'gift_size.max' => 'La talla es demasiado larga.',
+            'gift_style.string' => 'Revisa los colores o estilos.',
+            'gift_style.max' => 'El estilo es demasiado largo.',
+            'gift_notes.string' => 'Revisa la nota.',
+            'gift_notes.max' => 'La nota es demasiado larga; resúmela un poco.',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'name' => 'nombre',
+            'email' => 'correo electrónico',
+            'password' => 'contraseña',
+            'gift_ideas' => 'ideas de regalo',
+            'gift_size' => 'talla o medidas',
+            'gift_style' => 'colores o estilos',
+            'gift_notes' => 'nota',
+        ];
+    }
+
     protected function prepareForValidation(): void
     {
         $this->merge([
@@ -45,7 +83,7 @@ class RegisterRequest extends FormRequest
         return [
             function (Validator $validator): void {
                 if (Assignment::query()->exists()) {
-                    $validator->errors()->add('email', 'El sorteo ya se realizó y no se aceptan nuevos participantes.');
+                    $validator->errors()->add('email', 'El sorteo ya está hecho; ya no se puede apuntar nadie más.');
                 }
             },
         ];

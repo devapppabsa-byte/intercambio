@@ -24,6 +24,6 @@ class RegisteredUserController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard')->with('status', 'Tu cuenta está lista. Ahora puedes participar en el sorteo.');
+        return redirect()->route('dashboard')->with('status', '¡Ya estás dentro! Cuando estéis todos, toca hacer el sorteo.');
     }
 }

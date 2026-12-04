@@ -1,11 +1,24 @@
 import { tsParticles } from '@tsparticles/engine';
 import { loadSlim } from '@tsparticles/slim';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 (function () {
     document.documentElement.classList.add('has-js');
 
-    const particlesElement = document.getElementById('tsparticles');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion) {
+        const christmasLights = document.createElement('script');
+        christmasLights.src = 'https://christmas-scripts.arnaullopart.com/christmas-lights.min.js?startDate=12-01&endDate=01-15&positions=top,bottom&theme=dark';
+        christmasLights.async = false;
+        christmasLights.dataset.christmasLights = 'true';
+        document.body.appendChild(christmasLights);
+    }
+
+    const particlesElement = document.getElementById('tsparticles');
 
     if (particlesElement && !prefersReducedMotion) {
         const initializeParticles = async function () {
@@ -74,21 +87,52 @@ import { loadSlim } from '@tsparticles/slim';
     const menu = document.getElementById('mobile-menu');
 
     if (toggle && menu) {
-        const setMenu = function (open) {
+        const ornament = toggle.querySelector('.ornament');
+
+        const setMenu = function (open, animate = true) {
             if (open) {
                 menu.hidden = false;
-                requestAnimationFrame(function () {
-                    requestAnimationFrame(function () {
-                        menu.classList.add('open');
+                menu.classList.add('open');
+
+                if (animate) {
+                    gsap.fromTo(menu, { autoAlpha: 0, y: -12 }, {
+                        autoAlpha: 1,
+                        y: 0,
+                        duration: 0.28,
+                        ease: 'power2.out',
+                        clearProps: 'transform',
                     });
-                });
-            } else {
-                menu.classList.remove('open');
-                window.setTimeout(function () {
-                    if (!menu.classList.contains('open')) {
-                        menu.hidden = true;
+                    gsap.from(menu.querySelectorAll('a, button'), {
+                        opacity: 0,
+                        y: 8,
+                        duration: 0.28,
+                        stagger: 0.05,
+                        ease: 'power2.out',
+                        delay: 0.04,
+                    });
+                    if (ornament) {
+                        gsap.to(ornament, { scale: 1.08, rotate: 12, duration: 0.45, ease: 'back.out(2)' });
                     }
-                }, 240);
+                } else {
+                    menu.style.opacity = '1';
+                    menu.style.visibility = 'visible';
+                    menu.style.transform = 'none';
+                }
+            } else {
+                const finish = function () {
+                    menu.hidden = true;
+                    menu.classList.remove('open');
+                    gsap.set(menu, { clearProps: 'opacity,visibility,transform' });
+                };
+
+                if (animate) {
+                    gsap.to(menu, { autoAlpha: 0, y: -10, duration: 0.2, ease: 'power2.in', onComplete: finish });
+                    if (ornament) {
+                        gsap.to(ornament, { scale: 1, rotate: 0, duration: 0.35, ease: 'power2.out', clearProps: 'transform' });
+                    }
+                } else {
+                    finish();
+                }
             }
 
             toggle.setAttribute('aria-expanded', String(open));
@@ -96,18 +140,18 @@ import { loadSlim } from '@tsparticles/slim';
         };
 
         toggle.addEventListener('click', function () {
-            setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+            setMenu(toggle.getAttribute('aria-expanded') !== 'true', !prefersReducedMotion);
         });
 
         menu.addEventListener('click', function (event) {
             if (event.target.closest('a')) {
-                setMenu(false);
+                setMenu(false, !prefersReducedMotion);
             }
         });
 
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-                setMenu(false);
+                setMenu(false, !prefersReducedMotion);
                 toggle.focus();
             }
         });
@@ -115,23 +159,67 @@ import { loadSlim } from '@tsparticles/slim';
 
     const revealTargets = document.querySelectorAll('.reveal');
 
-    if (!('IntersectionObserver' in window)) {
+    if (prefersReducedMotion) {
         revealTargets.forEach(function (element) {
             element.classList.add('is-visible');
         });
         return;
     }
 
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.18 });
-
-    revealTargets.forEach(function (element) {
-        observer.observe(element);
+    const heroTargets = document.querySelectorAll('.hero-copy, .scene');
+    const scrollTargets = Array.from(revealTargets).filter(function (element) {
+        return !element.classList.contains('hero-copy') && !element.classList.contains('scene');
     });
+
+    gsap.set(scrollTargets, { opacity: 0, y: 26 });
+    gsap.set(heroTargets, { opacity: 1, y: 0 });
+
+    if (scrollTargets.length > 0) {
+        ScrollTrigger.batch(scrollTargets, {
+            start: 'top 85%',
+            once: true,
+            interval: 0.1,
+            batchMax: 4,
+            onEnter: function (batch) {
+                gsap.to(batch, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.85,
+                    ease: 'power3.out',
+                    stagger: 0.12,
+                    overwrite: true,
+                });
+
+                const nodes = batch
+                    .map(function (element) {
+                        return element.querySelector('.garland-node');
+                    })
+                    .filter(Boolean);
+
+                if (nodes.length > 0) {
+                    gsap.fromTo(nodes, { scale: 0.72, rotate: -10 }, {
+                        scale: 1,
+                        rotate: 0,
+                        duration: 0.7,
+                        ease: 'back.out(2)',
+                        stagger: 0.1,
+                        overwrite: true,
+                    });
+                }
+            },
+        });
+    }
+
+    if (document.querySelector('.hero')) {
+        gsap.timeline({ defaults: { ease: 'power3.out' } })
+            .from('.hero-copy > *', { opacity: 0, y: 24, duration: 0.7, stagger: 0.09 }, 0)
+            .from('.scene-svg', { opacity: 0, scale: 0.94, rotate: -2, duration: 1 }, 0.1)
+            .from('.hero-festoon .bulb', { opacity: 0, y: -14, duration: 0.5, stagger: 0.05 }, 0);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+            ScrollTrigger.refresh();
+        });
+    }
 })();

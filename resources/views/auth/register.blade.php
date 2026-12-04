@@ -8,15 +8,15 @@
             <aside class="auth-intro">
                 <span class="lamp lamp-gold lamp-pulse" aria-hidden="true"></span>
                 <div>
-                    <h1>Súmate al intercambio.</h1>
-                    <p>Con tu alta entras al sorteo global. Después, solo queda esperar a que se descubra el nombre de tu destinatario.</p>
+                    <h1>Apúntate al intercambio.</h1>
+                    <p>Con tu cuenta entras en el sorteo de la familia. Cuando estemos todos, repartimos los nombres y cada uno sabrá a quién le toca regalar.</p>
                 </div>
-                <p class="auth-note">Tu preferencia viaja en el sobre</p>
+                <p class="auth-note">Tus gustos viajan en el sobre</p>
             </aside>
 
             <div class="auth-form">
                 <h2>Crea tu cuenta</h2>
-                <p class="auth-links">¿Ya participas? <a href="{{ route('login') }}">Bienvenido de nuevo</a></p>
+                <p class="auth-links">¿Ya estás apuntado? <a href="{{ route('login') }}">Bienvenido de nuevo</a></p>
 
                 @include('partials.errors')
 
@@ -45,12 +45,12 @@
 
                     <div class="form-section">
                         <p class="form-section-title">Preferencias de regalo</p>
-                        <p class="form-help">Solo lo verá la persona que te regale.</p>
+                        <p class="form-help">Solo lo verá tu amigo invisible.</p>
                     </div>
 
                     <div class="field">
                         <label for="gift_ideas">¿Qué te gustaría recibir?</label>
-                        <textarea id="gift_ideas" name="gift_ideas" rows="3" required placeholder="Un libro, una bufanda, algo hecho a mano...">{{ old('gift_ideas') }}</textarea>
+                        <textarea id="gift_ideas" name="gift_ideas" rows="3" required placeholder="Un libro, una bufanda, una tarde de cine...">{{ old('gift_ideas') }}</textarea>
                     </div>
 
                     <div class="field">
@@ -60,12 +60,12 @@
 
                     <div class="field">
                         <label for="gift_style">Colores o estilos favoritos (opcional)</label>
-                        <input id="gift_style" name="gift_style" type="text" value="{{ old('gift_style') }}" placeholder="Verde, tonos cálidos, minimalista...">
+                        <input id="gift_style" name="gift_style" type="text" value="{{ old('gift_style') }}" placeholder="Azul, tonos cálidos, minimalista...">
                     </div>
 
                     <div class="field">
                         <label for="gift_notes">Nota para tu amigo invisible (opcional)</label>
-                        <textarea id="gift_notes" name="gift_notes" rows="3" placeholder="Cualquier detalle que le ayude a acertar...">{{ old('gift_notes') }}</textarea>
+                        <textarea id="gift_notes" name="gift_notes" rows="3" placeholder="Algo que le ayude a acertar: lo que coleccionas, lo que te gusta o lo que prefieres evitar...">{{ old('gift_notes') }}</textarea>
                     </div>
 
                     <button class="btn btn-primary btn-block btn-lg" type="submit">Crear cuenta</button>

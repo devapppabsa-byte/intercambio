@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Panel')
+@section('title', 'Mi panel')
 
 @section('content')
     <div class="container py-10 sm:py-14">
@@ -8,25 +8,25 @@
 
         @if ($assignment)
             <section class="panel panel-dark reveal row">
-                <p class="text-sm text-white/60">Tu destinatario</p>
+                <p class="text-sm text-white/60">Tu amigo invisible</p>
                 <h1 class="reveal-name">{{ $assignment->receiver->name }}</h1>
-                <p class="mt-5 max-w-xl text-sm leading-relaxed text-white/65">Guárdate el nombre hasta el momento de la entrega. Nadie más debe saberlo.</p>
+                <p class="mt-5 max-w-xl text-sm leading-relaxed text-white/65">Guarda el secreto hasta el día del intercambio. Nadie más debe saberlo.</p>
 
                 <div class="reveal-tags">
-                    <span>Sorteo realizado</span>
-                    <span>Asignación guardada</span>
-                    <span>Sin cambios</span>
+                    <span>Sorteo hecho</span>
+                    <span>Nombre guardado</span>
+                    <span>Secreto a salvo</span>
                 </div>
             </section>
 
             <section class="panel panel-muted mt-6 reveal row">
-                <h2 class="text-lg">Lo que le gustaría recibir</h2>
+                <h2 class="text-lg">Ideas para su regalo</h2>
 
                 @if ($assignment->receiver->gift_ideas || $assignment->receiver->gift_size || $assignment->receiver->gift_style || $assignment->receiver->gift_notes)
                     <dl class="preference-list">
                         @if ($assignment->receiver->gift_ideas)
                             <div class="preference-item">
-                                <dt class="preference-label">Le gustaría recibir</dt>
+                                <dt class="preference-label">Le encanta</dt>
                                 <dd class="preference-value">{{ $assignment->receiver->gift_ideas }}</dd>
                             </div>
                         @endif
@@ -40,7 +40,7 @@
 
                         @if ($assignment->receiver->gift_style)
                             <div class="preference-item">
-                                <dt class="preference-label">Colores o estilos favoritos</dt>
+                                <dt class="preference-label">Sus colores o estilos</dt>
                                 <dd class="preference-value">{{ $assignment->receiver->gift_style }}</dd>
                             </div>
                         @endif
@@ -53,45 +53,45 @@
                         @endif
                     </dl>
                 @else
-                    <p class="mt-3 text-sm text-pine/60">Este participante no dejó preferencias.</p>
+                    <p class="mt-3 text-sm text-pine/60">No ha dejado pistas. Aquí toca improvisar.</p>
                 @endif
             </section>
 
             <section class="panel panel-muted mt-6 reveal row">
-                <h2 class="text-lg">El círculo está cerrado</h2>
-                <p class="mt-2 text-sm text-pine/60">El registro quedó cerrado cuando se ejecutó el sorteo. Ya no se aceptan nuevos participantes.</p>
+                <h2 class="text-lg">Ya estamos todos</h2>
+                <p class="mt-2 text-sm text-pine/60">El sorteo ya se hizo, así que ya no se puede apuntar nadie más.</p>
             </section>
         @elseif ($drawWasHeld)
             <section class="panel reveal">
-                <h1>El sorteo ya se realizó</h1>
-                <p class="mt-4 max-w-xl text-sm leading-relaxed text-pine/60">Tu cuenta no forma parte de las asignaciones actuales. No se aceptan nuevos participantes después del sorteo.</p>
+                <h1>El sorteo ya se hizo</h1>
+                <p class="mt-4 max-w-xl text-sm leading-relaxed text-pine/60">No te apuntaste a tiempo. Ya no puedes sumarte a este intercambio.</p>
                 <a class="btn btn-ghost mt-8" href="{{ route('home') }}">Volver al inicio</a>
             </section>
         @else
             <section class="reveal">
                 <h1>Hola, {{ auth()->user()->name }}</h1>
-                <p class="mt-4 max-w-2xl text-sm leading-relaxed text-pine/60">Cuando todos estén registrados, cualquiera del grupo puede sortear. Se asignará una persona distinta a cada participante y nadie podrá repetir el sorteo.</p>
+                <p class="mt-4 max-w-2xl text-sm leading-relaxed text-pine/60">Cuando estemos todos apuntados, cualquiera del grupo puede hacer el sorteo. Cada persona regala a otra y nadie se regala a sí mismo.</p>
 
                 <div class="pipeline" aria-label="Estado del sorteo">
                     <div class="pipe-node active">
                         <span class="pipe-lamp"></span>
                         <span class="pipe-copy">
-                            <span class="pipe-name">Registro</span>
-                            <span class="pipe-sub">Tu alta ya está confirmada</span>
+                            <span class="pipe-name">Apuntados</span>
+                            <span class="pipe-sub">Ya estás dentro</span>
                         </span>
                     </div>
                     <div class="pipe-node">
                         <span class="pipe-lamp"></span>
                         <span class="pipe-copy">
                             <span class="pipe-name">Sorteo</span>
-                            <span class="pipe-sub">Falta ejecutar la cadena</span>
+                            <span class="pipe-sub">Falta repartir los nombres</span>
                         </span>
                     </div>
                     <div class="pipe-node">
                         <span class="pipe-lamp"></span>
                         <span class="pipe-copy">
-                            <span class="pipe-name">Revelación</span>
-                            <span class="pipe-sub">Aquí aparecerá tu destinatario</span>
+                            <span class="pipe-name">Tu amigo invisible</span>
+                            <span class="pipe-sub">Aquí verás a quién te toca regalar</span>
                         </span>
                     </div>
                 </div>
@@ -111,23 +111,23 @@
                         </div>
                         <span class="card-tag">Sorteo</span>
                     </div>
-                    <h2 class="mt-4">Listo para sortear</h2>
-                    <p class="mt-3 text-sm leading-relaxed text-pine/60">Se necesitan al menos dos participantes. Después de sortear, el registro se cierra para todos.</p>
+                    <h2 class="mt-4">¿Hacemos el sorteo?</h2>
+                    <p class="mt-3 text-sm leading-relaxed text-pine/60">Hacen falta al menos dos personas. Cuando hagamos el sorteo, ya no se podrá apuntar nadie más.</p>
 
-                    <form class="mt-8" method="POST" action="{{ route('draw') }}" onsubmit="return confirm('¿Realizar el sorteo ahora? No se podrá repetir.');">
+                    <form class="mt-8" method="POST" action="{{ route('draw') }}" onsubmit="return confirm('¿Hacemos el sorteo ahora? Después no se puede repetir.');">
                         @csrf
-                        <button class="btn btn-primary btn-lg" type="submit" {{ $participants->count() < 2 ? 'disabled' : '' }}>Realizar sorteo</button>
+                        <button class="btn btn-primary btn-lg" type="submit" {{ $participants->count() < 2 ? 'disabled' : '' }}>Hacer el sorteo</button>
                     </form>
 
-                    <p class="mono-note"><span class="lamp lamp-green"></span>{{ $participants->count() }} participante{{ $participants->count() === 1 ? '' : 's' }} en el sobre</p>
+                    <p class="mono-note"><span class="lamp lamp-green"></span>{{ $participants->count() }} persona{{ $participants->count() === 1 ? '' : 's' }} en el sobre</p>
 
                     @if ($participants->count() < 2)
-                        <p class="mt-4 text-sm font-semibold text-cranberry">Se necesitan al menos dos participantes.</p>
+                        <p class="mt-4 text-sm font-semibold text-cranberry">Hacen falta al menos dos personas.</p>
                     @endif
                 </section>
 
                 <section class="panel panel-muted reveal">
-                    <h2 class="text-lg">Ya están en el sobre</h2>
+                    <h2 class="text-lg">Nombres en el sobre</h2>
                     <ul class="participant-list">
                         @foreach ($participants as $participant)
                             <li class="participant-item">

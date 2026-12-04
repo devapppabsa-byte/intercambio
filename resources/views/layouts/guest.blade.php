@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0a2016">
-    <meta name="description" content="Organiza un Intercambio de Navidad y descubre a quién le regalarás sorpresas esta temporada.">
+    <meta name="description" content="Organiza el intercambio de regalos de la familia: apúntate, haz el sorteo y descubre a quién te toca regalar.">
     <title>@yield('title', 'Intercambio de Navidad')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')

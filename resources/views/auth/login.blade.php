@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'Acceder')
+@section('title', 'Entrar')
 
 @section('content')
     <div class="container">
@@ -9,14 +9,14 @@
                 <span class="lamp lamp-gold lamp-pulse" aria-hidden="true"></span>
                 <div>
                     <h1>Tu sorpresa te está esperando.</h1>
-                    <p>Entra con tu correo y revisa a quién te tocó regalar. El resultado solo lo ves tú.</p>
+                    <p>Entra con tu correo y descubre a quién te toca regalar. Nadie más verá tu nombre.</p>
                 </div>
-                <p class="auth-note">La sorpresa solo la ves tú</p>
+                <p class="auth-note">Tu amigo invisible, solo para ti</p>
             </aside>
 
             <div class="auth-form">
                 <h2>Bienvenido de nuevo</h2>
-                <p class="auth-links">¿Aún no tienes cuenta? <a href="{{ route('register') }}">Crea tu cuenta</a></p>
+                <p class="auth-links">¿Todavía no estás apuntado? <a href="{{ route('register') }}">Crea tu cuenta</a></p>
 
                 @include('partials.errors')
 
@@ -38,7 +38,7 @@
                         Recordarme en este dispositivo
                     </label>
 
-                    <button class="btn btn-primary btn-block btn-lg" type="submit">Entrar al panel</button>
+                    <button class="btn btn-primary btn-block btn-lg" type="submit">Entrar en mi cuenta</button>
                 </form>
             </div>
         </div>

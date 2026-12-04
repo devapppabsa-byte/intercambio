@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'Intercambio de Navidad — Sorteo de regalos')
+@section('title', 'Intercambio de Navidad en familia — Sorteo de regalos')
 
 @section('content')
     <section class="hero">
@@ -23,7 +23,7 @@
             <div class="hero-copy reveal">
                 <h1>Un nombre en el sobre.<br><span class="hl">Una sonrisa</span> asegurada.</h1>
 
-                <p class="lede">Organiza tu intercambio sin hojas de cálculo ni mensajes cruzados. Te das de alta, se ejecuta el sorteo y descubres a quién le toca tu regalo.</p>
+                <p class="lede">Este año nos regalamos en familia, sin líos ni listas interminables. Te apuntas, hacemos el sorteo y descubres a quién te toca sorprender.</p>
 
                 <div class="hero-cta">
                     @auth
@@ -34,7 +34,7 @@
                     <a class="btn btn-ghost btn-lg" href="#como-funciona">Cómo funciona</a>
                 </div>
 
-                <p class="hero-note"><span class="lamp lamp-green"></span>Sin duplicados · Sin autoasignaciones · Un solo sorteo</p>
+                <p class="hero-note"><span class="lamp lamp-green"></span>Nadie se regala a sí mismo · Todos regalan y reciben · Un solo sorteo</p>
             </div>
 
             <div class="scene reveal" aria-hidden="true">
@@ -124,8 +124,8 @@
 
     <div class="ticker" aria-hidden="true">
         <div class="ticker-track">
-            <span>Sorpresa</span><i></i><span>Regalos</span><i></i><span>Cadena secreta</span><i></i><span>Temporada navideña</span><i></i><span>Un sobre</span><i></i>
-            <span>Sorpresa</span><i></i><span>Regalos</span><i></i><span>Cadena secreta</span><i></i><span>Temporada navideña</span><i></i><span>Un sobre</span><i></i>
+            <span>Familia</span><i></i><span>Sorpresa</span><i></i><span>Regalos</span><i></i><span>Nochebuena</span><i></i><span>Un sobre</span><i></i>
+            <span>Familia</span><i></i><span>Sorpresa</span><i></i><span>Regalos</span><i></i><span>Nochebuena</span><i></i><span>Un sobre</span><i></i>
         </div>
     </div>
 
@@ -135,8 +135,8 @@
                 <div class="sec-ornament" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6 14.2 9.8 22.4 12 14.2 14.2 12 22.4 9.8 14.2 1.6 12 9.8 9.8 Z"/></svg>
                 </div>
-                <h2>Así de simple.<br>Así de divertido.</h2>
-                <p class="sec-lede">Preparamos el terreno para que lo único que tengas que decidir sea el regalo.</p>
+                <h2>Así de fácil.<br>Así de bonito.</h2>
+                <p class="sec-lede">Nosotros repartimos los nombres; tú solo tienes que pensar en el regalo.</p>
             </div>
 
             <ol class="garland">
@@ -148,12 +148,12 @@
                         </svg>
                     </span>
                     <span class="garland-index">01</span>
-                    <h3>Date de alta</h3>
-                    <p>Solo pedimos lo indispensable para identificarte en el sorteo.</p>
+                    <h3>Apúntate</h3>
+                    <p>Solo necesitamos lo básico para guardarte un lugar en el intercambio.</p>
                     <ul class="check-list">
-                        <li>Tu nombre visible para el grupo</li>
-                        <li>Un correo único</li>
-                        <li>Una contraseña segura</li>
+                        <li>Tu nombre, para que te reconozcan</li>
+                        <li>Un correo para entrar</li>
+                        <li>Una contraseña para tu cuenta</li>
                     </ul>
                     <a class="text-link" href="{{ route('register') }}">Empezar <span aria-hidden="true">→</span></a>
                 </li>
@@ -169,14 +169,14 @@
                         </svg>
                     </span>
                     <span class="garland-index">02</span>
-                    <h3>Se ejecuta el sorteo</h3>
-                    <p>Una sola vez, de forma aleatoria y sin que nadie se regale a sí mismo.</p>
+                    <h3>Hacemos el sorteo</h3>
+                    <p>Cuando estemos todos, alguien pulsa el botón y la magia se hace sola.</p>
                     <ul class="check-list">
-                        <li>Cada persona regala a otra</li>
-                        <li>Cada persona recibe un regalo</li>
-                        <li>La cadena se cierra en círculo</li>
+                        <li>Cada uno regala a otra persona</li>
+                        <li>Cada uno recibe un regalo</li>
+                        <li>Nadie se regala a sí mismo</li>
                     </ul>
-                    <a class="text-link" href="{{ route('login') }}">Acceder <span aria-hidden="true">→</span></a>
+                    <a class="text-link" href="{{ route('login') }}">Entrar <span aria-hidden="true">→</span></a>
                 </li>
 
                 <li class="garland-step reveal">
@@ -187,12 +187,12 @@
                         </svg>
                     </span>
                     <span class="garland-index">03</span>
-                    <h3>Descubre tu destinatario</h3>
-                    <p>Entra a tu panel y ahí estará el nombre que te tocó, sin intermediarios.</p>
+                    <h3>Descubre a tu amigo invisible</h3>
+                    <p>Entra a tu panel y ahí verás a quién te toca regalar. El secreto es solo tuyo.</p>
                     <ul class="check-list">
-                        <li>Resultado visible solo para ti</li>
-                        <li>Lista de participantes</li>
-                        <li>Sin cambios después del sorteo</li>
+                        <li>El nombre que te toca, solo para ti</li>
+                        <li>Lista de quienes estamos dentro</li>
+                        <li>El sorteo no se repite</li>
                     </ul>
                     <a class="text-link" href="{{ route('dashboard') }}">Ver panel <span aria-hidden="true">→</span></a>
                 </li>
@@ -203,22 +203,22 @@
     <section class="section section-band" id="reglas">
         <div class="container band-grid">
             <div class="reveal">
-                <h2>Un círculo limpio,<br>sin cabos sueltos.</h2>
-                <p>El algoritmo mezcla a todos los participantes y cierra la cadena. Nadie queda fuera, nadie se repite y nadie se regala a sí mismo. Después de eso, el registro se cierra.</p>
-                <a class="btn btn-light" href="{{ route('register') }}">Sumarme al sorteo</a>
+                <h2>Que nadie se quede<br>sin regalo.</h2>
+                <p>Mezclamos todos los nombres una sola vez. Cada uno regala a otra persona, nadie se queda fuera y nadie se regala a sí mismo. Después, ya no se apunta nadie más.</p>
+                <a class="btn btn-light" href="{{ route('register') }}">Quiero apuntarme</a>
             </div>
 
-            <div class="code-panel reveal" aria-label="Pseudocódigo del sorteo">
+            <div class="code-panel reveal" aria-label="Así repartimos los nombres">
                 <span class="code-seal" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6 14.2 9.8 22.4 12 14.2 14.2 12 22.4 9.8 14.2 1.6 12 9.8 9.8 Z"/></svg>
                 </span>
-                <h3>La receta del sorteo</h3>
-                <span class="code-line">participantes = <span class="c">mezclar</span>(todos)</span>
-                <span class="code-line code-line-2">para i en participantes:</span>
-                <span class="code-line code-line-3">destinatario = participantes[(i + 1) % n]</span>
-                <span class="code-line code-line-4"><span class="c2">si</span> destinatario == participante[i]: <span class="c">rechazar</span></span>
-                <span class="code-line">fin</span>
-                <span class="code-line">registro = <span class="c2">cerrado</span></span>
+                <h3>Así lo repartimos</h3>
+                <span class="code-line">1. Juntamos todos los nombres</span>
+                <span class="code-line code-line-2">2. Los mezclamos bien</span>
+                <span class="code-line code-line-3">3. Cada uno regala al siguiente</span>
+                <span class="code-line code-line-4">4. Nadie se regala a sí mismo</span>
+                <span class="code-line">5. El círculo se cierra</span>
+                <span class="code-line">6. Ya no se apunta nadie más</span>
             </div>
         </div>
     </section>
@@ -228,8 +228,8 @@
             <span class="cta-star" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6 14.2 9.8 22.4 12 14.2 14.2 12 22.4 9.8 14.2 1.6 12 9.8 9.8 Z"/></svg>
             </span>
-            <h2>La sorpresa empieza con tu alta.</h2>
-            <p class="cta-sub">Crea tu cuenta, espera el sorteo y guarda un lugar en tu lista de regalos.</p>
+            <h2>Este año, la sorpresa empieza contigo.</h2>
+            <p class="cta-sub">Apúntate, espera el sorteo y prepara algo especial para tu amigo invisible.</p>
             <div class="cta-buttons">
                 @auth
                     <a class="btn btn-light btn-lg" href="{{ route('dashboard') }}">Ir a mi panel</a>

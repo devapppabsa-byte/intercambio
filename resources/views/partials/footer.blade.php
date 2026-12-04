@@ -13,7 +13,7 @@
                 </span>
                 <span class="brand-name">Intercambio de Navidad</span>
             </a>
-            <p>Un sobre, un nombre y una sorpresa. Sin listas infinitas, sin repeticiones y sin tensión.</p>
+            <p>Un sobre, un nombre y una sorpresa para alguien de la familia. Sin líos, sin repetidos y sin que nadie se quede fuera.</p>
         </div>
 
         <nav class="footer-col" aria-label="Participar">
@@ -30,14 +30,14 @@
             @auth
                 <a href="{{ route('dashboard') }}">Mi panel</a>
             @else
-                <a href="{{ route('login') }}">Acceder</a>
+                <a href="{{ route('login') }}">Entrar</a>
             @endauth
             <a href="{{ route('home') }}#reglas">Reglas</a>
         </nav>
 
         <div class="footer-col">
             <h3>Modo de uso</h3>
-            <p class="text-sm text-white/60">Regístrate, espera el sorteo y descubre a tu destinatario en el panel.</p>
+            <p class="text-sm text-white/60">Apúntate, espera el sorteo y descubre en tu panel a quién te toca regalar.</p>
             <span class="mt-2 text-xs font-semibold tracking-widest text-white/45">ROJO · BLANCO · VERDE</span>
         </div>
     </div>
